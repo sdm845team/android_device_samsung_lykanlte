@@ -30,7 +30,11 @@ namespace_imports = [
 blob_fixups: blob_fixups_user_type = {
     'vendor/bin/pm-service': blob_fixup()
         .add_needed('libutils-v33.so'),
-    ('vendor/lib/hw/audio.primary.sdm845.so', 'vendor/lib/hw/sound_trigger.primary.sdm845.so'): blob_fixup()
+    'vendor/lib/hw/audio.primary.sdm845.so': blob_fixup()
+        .replace_needed('libaudioroute.so', 'libaudioroute-v34.so')
+        .add_needed('libshim_audioparams.so')
+        .binary_regex_replace(b'str_parms_get_str', b'str_parms_get_mod'),
+    'vendor/lib/hw/sound_trigger.primary.sdm845.so': blob_fixup()
         .replace_needed('libaudioroute.so', 'libaudioroute-v34.so'),
     ('vendor/lib/K12QS_libTsPdafm.so', 'vendor/lib/camera/components/com.ss.stats.pdlib.so'): blob_fixup()
         .add_needed('libshim_ion.so'),
