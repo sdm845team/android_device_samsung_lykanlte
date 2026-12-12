@@ -1,4 +1,4 @@
-Copyright (C) 2018 - The LineageOS Project
+Copyright (C) 2026 The LineageOS Project
 
-Common device tree for Xiaomi SDM845 based devices
+Device tree for Samsung Galaxy W2019 (lykanlte)
 ==============

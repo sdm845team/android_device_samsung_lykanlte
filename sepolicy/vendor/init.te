@@ -1,4 +1,2 @@
 allow init socket_device:sock_file { unlink setattr create };
 allow init proc:file { write };
-
-set_prop(init, vendor_fingerprint_prop)

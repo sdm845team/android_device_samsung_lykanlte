@@ -18,10 +18,9 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/xiaomi/sdm845-common',
+    'device/samsung/lykanlte',
     'hardware/qcom-caf/sm8250',
     'hardware/qcom-caf/wlan',
-    'hardware/xiaomi',
     'vendor/qcom/opensource/commonsys-intf/display',
     'vendor/qcom/opensource/commonsys/display',
     'vendor/qcom/opensource/dataservices',
@@ -60,8 +59,8 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'sdm845-common',
-    'xiaomi',
+    'lykanlte',
+    'samsung',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
     namespace_imports=namespace_imports,

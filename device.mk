@@ -7,6 +7,8 @@
 # Inherit from those products. Most specific first.
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/non_ab_device.mk)
+$(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_o_mr1.mk)
 
 # Setup dalvik vm configs
 $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
@@ -14,7 +16,8 @@ $(call inherit-product, frameworks/native/build/phone-xhdpi-6144-dalvik-heap.mk)
 # Add common definitions for Qualcomm
 $(call inherit-product, hardware/qcom-caf/common/common.mk)
 
-PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := true
+# FCM 7 (the lowest level Android 17 supports) does not list 4.19
+PRODUCT_OTA_ENFORCE_VINTF_KERNEL_REQUIREMENTS := false
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
@@ -105,14 +108,10 @@ PRODUCT_PACKAGES += \
     android.hardware.bluetooth.audio-impl \
     audio.bluetooth.default
 
-# Camera
-PRODUCT_PACKAGES += \
-    android.hardware.camera.provider@2.4-impl:32 \
-    android.hardware.camera.provider@2.4-service
-
 # Common init scripts
 PRODUCT_PACKAGES += \
-    init.mi.btmac.sh \
+    fstab.qcom \
+    fstab.qcom.ramdisk \
     init.qcom.early_boot.sh \
     init.qcom.post_boot.sh \
     init.qcom.rc \
@@ -125,10 +124,6 @@ PRODUCT_PACKAGES += \
     init.qti.dcvs.sh \
     ueventd.qcom.rc
 
-# Configstore
-PRODUCT_PACKAGES += \
-    disable_configstore
-
 # Context Hub
 PRODUCT_PACKAGES += \
     android.hardware.contexthub@1.0-impl.generic \
@@ -136,10 +131,6 @@ PRODUCT_PACKAGES += \
 
 # DebugFS
 PRODUCT_SET_DEBUGFS_RESTRICTIONS := true
-
-# Device-specific settings
-PRODUCT_PACKAGES += \
-    XiaomiParts
 
 # Display
 PRODUCT_PACKAGES += \
@@ -153,10 +144,6 @@ PRODUCT_PACKAGES += \
 # DRM
 PRODUCT_PACKAGES += \
     android.hardware.drm-service.clearkey
-
-# Fingerprint
-PRODUCT_PACKAGES += \
-    android.hardware.biometrics.fingerprint-service.xiaomi
 
 # fastbootd
 PRODUCT_PACKAGES += \
@@ -173,10 +160,6 @@ PRODUCT_COPY_FILES += \
 
 # HWUI
 TARGET_USES_VULKAN := true
-
-# IFAA manager
-PRODUCT_PACKAGES += \
-    IFAAService
 
 # Input
 PRODUCT_COPY_FILES += \
@@ -216,9 +199,9 @@ PRODUCT_COPY_FILES += \
 
 # Partitions
 PRODUCT_PACKAGES += \
-    vendor_bt_firmware_mountpoint \
     vendor_dsp_mountpoint \
-    vendor_firmware_mnt_mountpoint
+    vendor_firmware_mnt_mountpoint \
+    vendor_firmware-modem_mountpoint
 
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
 
@@ -230,8 +213,6 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/power/configs/powerhint.json:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.json
 
-$(call soong_config_set,power_libperfmgr,mode_extension_lib,//$(LOCAL_PATH):libperfmgr-ext-xiaomi)
-
 # QTI
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/qti_whitelist.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/sysconfig/qti_whitelist.xml \
@@ -239,26 +220,22 @@ PRODUCT_COPY_FILES += \
 
 # QTI fwk-detect
 PRODUCT_PACKAGES += \
-    libqti_vndfwk_detect.vendor:32 \
-    libvndfwk_detect_jni.qti.vendor:64 # Needed by CNE app
-
-# Recovery
-PRODUCT_PACKAGES += \
-    librecovery_updater_xiaomi
+    libqti_vndfwk_detect.vendor:32
 
 # Sensors
 PRODUCT_PACKAGES += \
-    android.hardware.sensors@1.0-impl-xiaomi \
+    android.hardware.sensors@1.0-impl:64 \
     android.hardware.sensors@1.0-service
 
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH) \
+    hardware/samsung \
     hardware/google/interfaces \
     hardware/google/pixel \
+    hardware/google/pixel/power-libperfmgr \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client \
-    hardware/xiaomi \
     vendor/qcom/opensource/usb/etc
 
 # Telephony
@@ -269,18 +246,20 @@ PRODUCT_PACKAGES += \
     qti_telephony_hidl_wrapper.xml \
     qti-telephony-utils \
     qti_telephony_utils.xml \
-    telephony-ext \
-    xiaomi-telephony-stub
+    telephony-ext
 
 PRODUCT_BOOT_JARS += \
-    telephony-ext \
-    xiaomi-telephony-stub
+    telephony-ext
 
 # USB
 PRODUCT_PACKAGES += \
     android.hardware.usb-service.qti \
     android.hardware.usb.gadget-service.qti \
     usb_compositions.conf
+
+# Touch
+PRODUCT_PACKAGES += \
+    vendor.lineage.touch-service.samsung
 
 # Vibrator
 PRODUCT_PACKAGES += \
@@ -309,4 +288,4 @@ PRODUCT_PACKAGES += \
     firmware_WCNSS_qcom_cfg.ini_symlink
 
 # Inherit the proprietary files
-$(call inherit-product, vendor/xiaomi/sdm845-common/sdm845-common-vendor.mk)
+$(call inherit-product, vendor/samsung/lykanlte/lykanlte-vendor.mk)

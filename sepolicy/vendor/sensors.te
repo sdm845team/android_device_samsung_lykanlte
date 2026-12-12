@@ -1,1 +1,0 @@
-allow vendor_sensors proc_tp:file r_file_perms;

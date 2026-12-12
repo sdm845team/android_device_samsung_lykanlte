@@ -53,11 +53,6 @@ on init
     write /sys/block/sdf/queue/iosched/slice_idle 0
     write /sys/block/sdf/queue/nr_requests 256
 
-    chown system camera /dev/mi-camera-vendor2hal
-    chown system camera /dev/mi-camera-hal2vendor
-    chmod 0660 /dev/mi-camera-vendor2hal
-    chmod 0660 /dev/mi-camera-hal2vendor
-
 on fs
     wait /dev/block/platform/soc/1d84000.ufshc
     symlink /dev/block/platform/soc/1d84000.ufshc /dev/block/bootdevice
@@ -72,6 +67,9 @@ on fs
     mkdir /mnt/vendor/persist/fdsd 0777 root root
     mkdir /mnt/vendor/persist/stability 0755 system system
     mkdir /mnt/vendor/persist/wlan_bt 0755 system system
+    chown radio system /mnt/vendor/efs
+    chmod 0771 /mnt/vendor/efs
+    restorecon_recursive /mnt/vendor/efs
 
 on post-fs
     # set RLIMIT_MEMLOCK to 64MB
@@ -222,49 +220,24 @@ on boot
     setprop vendor.usb.dpl.inst.name "dpl"
     setprop vendor.usb.controller a600000.dwc3
 
-    chown system system /sys/class/leds/white/brightness
-    chown system system /sys/class/leds/white/blink
-    chown system system /sys/class/leds/ir_torch/brightness
-    chown cameraserver system /sys/class/leds/ir/brightness
-    chmod 0664 /sys/class/leds/ir/brightness
+    # Touchscreen
+    chown system radio /sys/class/sec/tsp/cmd_list
+    chown system radio /sys/class/sec/tsp/cmd_result
+    chown system system /sys/class/sec/tsp/input/enabled
+    chmod 0660 /sys/class/sec/tsp/input/enabled
 
-    chown system system /sys/class/drm/card0-DSI-1/disp_param
-    chmod 0644 /sys/class/drm/card0-DSI-1/disp_param
-
-    chown system system /sys/devices/platform/soc/soc:qcom,dsi-display-primary/fod_ui
-    chmod 0644 /sys/devices/platform/soc/soc:qcom,dsi-display-primary/fod_ui
-
-    chown system system /sys/class/thermal/thermal_message/sconfig
-    chown root system /sys/bus/i2c/devices/3-0050/pressure
+    # Keypad and touchkeys
+    chown system system /sys/class/sec/sec_keypad/brightness
+    chown system system /sys/class/sec/sec_touchkey/brightness
+    chown system system /sys/class/sec/sec_touchkey/input/enabled
+    chmod 0660 /sys/class/sec/sec_touchkey/input/enabled
+    chown system radio /sys/class/sec/sec_touchkey/flip_mode
+    chown system radio /sys/class/sec/sec_touchkey/glove_mode
 
     # Sensors log dir
     mkdir /data/vendor/sensors
     chown system system /data/vendor/sensors
 
-    # Fingerprint
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/irq
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/irq_enable
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/wakeup_enable
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/hw_reset
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/device_prepare
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/fingerdown_wait
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/vendor
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/regulator_enable
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/screen_status
-    chown system system /sys/bus/platform/devices/soc:fingerprint_fpc/vreg_op_cnt
-
-    chmod 0700 /sys/bus/platform/devices/soc:fingerprint_fpc/irq
-    chmod 0700 /sys/bus/platform/devices/soc:fingerprint_fpc/wakeup_enable
-    chmod 0700 /sys/bus/platform/devices/soc:fingerprint_fpc/hw_reset
-    chmod 0700 /sys/bus/platform/devices/soc:fingerprint_fpc/device_prepare
-    chmod 0700 /sys/bus/platform/devices/soc:fingerprint_fpc/vendor
-    chmod 0660 /sys/bus/platform/devices/soc:fingerprint_fpc/regulator_enable
-    chmod 0660 /sys/bus/platform/devices/soc:fingerprint_fpc/screen_status
-    chmod 0660 /sys/bus/platform/devices/soc:fingerprint_fpc/vreg_op_cnt
-
-    chown system system /sys/devices/platform/soc/soc:fingerprint_goodix/proximity_state
-
-    chmod 0666 /dev/input/event2
 
     # Enable qcrild and data services
     enable vendor.qcrild
@@ -428,13 +401,6 @@ on post-fs-data
     # Make MTU adjusting
     write /proc/sys/net/ipv4/tcp_mtu_probing 1
 
-    # Create directories for fingerprint
-    mkdir /data/vendor/fpc 0770 system system
-    mkdir /data/vendor/goodix 0770 system system
-    mkdir /data/vendor/goodix/gf_data/authenticate 0770 system system
-    mkdir /data/vendor/goodix/gf_data/enroll 0770 system system
-    mkdir /data/vendor/syna 0770 system system
-    mkdir /data/vendor/syna/ist/ 0770 system system
     chown system system /data/vendor
 
 on property:ro.boot.dp=0x0
@@ -538,28 +504,6 @@ service vendor.cnss-daemon /vendor/bin/cnss-daemon -n -l
 
 on property:sys.shutdown.requested=*
     stop vendor.cnss-daemon
-
-on property:init.svc.vendor.nv_mac=stopped
-    start vendor.btmac-sh
-
-service vendor.btmac-sh /vendor/bin/init.mi.btmac.sh
-    class late_start
-    user system
-    group system bluetooth wifi
-    oneshot
-    disabled
-
-service vendor.nv_mac /vendor/bin/nv_mac
-    class late_start
-    user system
-    group system inet net_admin wifi net_raw
-    oneshot
-
-service mlid /vendor/bin/mlid
-    class late_start
-    user gps
-    group gps
-    socket mlid stream 0666 gps gps
 
 service loc_launcher /system/vendor/bin/loc_launcher
     class late_start
