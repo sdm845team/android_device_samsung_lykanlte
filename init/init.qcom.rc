@@ -490,15 +490,6 @@ service vendor.sensors.qti /vendor/bin/sensors.qti
     group system
     disabled
 
-service vendor.cnss-daemon /vendor/bin/cnss-daemon -n -l
-    class late_start
-    user system
-    group system inet net_admin wifi
-    capabilities NET_ADMIN
-
-on property:sys.shutdown.requested=*
-    stop vendor.cnss-daemon
-
 service loc_launcher /system/vendor/bin/loc_launcher
     class late_start
     user gps
