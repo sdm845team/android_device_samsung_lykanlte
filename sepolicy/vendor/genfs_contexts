@@ -12,4 +12,3 @@ genfscon sysfs /devices/platform/soc/188101c.qcom,spss/wakeup                   
 # Samsung input
 genfscon sysfs /devices/virtual/sec/sec_keypad      u:object_r:sysfs_sec_key:s0
 genfscon sysfs /devices/virtual/sec/sec_touchkey    u:object_r:sysfs_sec_key:s0
-genfscon sysfs /devices/virtual/sec/tsp             u:object_r:sysfs_sec_touchscreen:s0

@@ -1,4 +1,2 @@
 allow hal_lineage_touch_default sysfs_sec_key:dir search;
 allow hal_lineage_touch_default sysfs_sec_key:file rw_file_perms;
-allow hal_lineage_touch_default sysfs_sec_touchscreen:dir search;
-allow hal_lineage_touch_default sysfs_sec_touchscreen:file rw_file_perms;

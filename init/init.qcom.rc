@@ -220,12 +220,6 @@ on boot
     setprop vendor.usb.dpl.inst.name "dpl"
     setprop vendor.usb.controller a600000.dwc3
 
-    # Touchscreen
-    chown system radio /sys/class/sec/tsp/cmd_list
-    chown system radio /sys/class/sec/tsp/cmd_result
-    chown system system /sys/class/sec/tsp/input/enabled
-    chmod 0660 /sys/class/sec/tsp/input/enabled
-
     # Keypad and touchkeys
     chown system system /sys/class/sec/sec_keypad/brightness
     chown system system /sys/class/sec/sec_touchkey/brightness
