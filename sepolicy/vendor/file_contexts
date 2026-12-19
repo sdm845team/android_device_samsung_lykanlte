@@ -34,6 +34,7 @@
 
 # EFS
 /mnt/vendor/efs(/.*)?                         u:object_r:efs_file:s0
+/mnt/vendor/efs/imei/mps_code\.dat            u:object_r:mps_code_efs_file:s0
 
 # Persist files
 /mnt/vendor/persist/camera(/.*)?              u:object_r:vendor_persist_camera_file:s0

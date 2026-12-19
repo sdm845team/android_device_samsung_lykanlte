@@ -10,3 +10,13 @@ set_prop(rild, vendor_deviceid_prop)
 
 # Allow binder communication with vendor_qtidataservices_app
 binder_call(rild, vendor_qtidataservices_app)
+
+allow rild mnt_vendor_file:dir search;
+allow rild mps_code_efs_file:file r_file_perms;
+
+# The QDR thread toggles disable_ipv6 of the data interfaces
+allow rild proc_net:file w_file_perms;
+
+# Samsung RIL reads a framework file it can't use
+dontaudit rild radio_core_data_file:dir search;
+dontaudit rild radio_core_data_file:file r_file_perms;

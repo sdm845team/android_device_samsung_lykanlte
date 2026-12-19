@@ -193,6 +193,8 @@ ro.vendor.extension_library=libqti-perfd-client.so
 # Radio
 persist.vendor.radio.enableadvancedscan=false
 persist.vendor.radio.mt_sms_ack=30
+vendor.sec.rild.libpath=/vendor/lib64/libsec-ril.so
+vendor.sec.rild.libpath2=/vendor/lib64/libsec-ril-dsds.so
 
 # USB
 sys.usb.mtp.batchcancel=1
