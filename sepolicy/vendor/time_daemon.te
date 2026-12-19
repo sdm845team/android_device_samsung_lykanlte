@@ -1,0 +1,2 @@
+# Looks for its peers by /proc/<pid>/comm
+r_dir_file(vendor_time_daemon, { rild tee })
