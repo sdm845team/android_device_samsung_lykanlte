@@ -177,6 +177,7 @@
       "Path": "/sys/class/devfreq/soc:qcom,cpu-llcc-ddr-bw/min_freq",
       "Values": [
         "6881",
+        "4943",
         "2597",
         "762"
       ],
@@ -441,6 +442,12 @@
       "Node": "PMQoSCpuDmaLatency",
       "Duration": 0,
       "Value": "2c"
+    },
+    {
+      "PowerHint": "CAMERA_STREAMING_HIGH",
+      "Node": "LLCCBWMinFreq",
+      "Duration": 0,
+      "Value": "4943"
     },
     {
       "PowerHint": "EXPENSIVE_RENDERING",
