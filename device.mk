@@ -202,6 +202,7 @@ PRODUCT_PACKAGES += \
     vendor_firmware-modem_mountpoint
 
 PRODUCT_USE_DYNAMIC_PARTITIONS := true
+PRODUCT_RETROFIT_DYNAMIC_PARTITIONS := true
 
 # Power
 PRODUCT_PACKAGES += \
