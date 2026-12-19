@@ -139,6 +139,10 @@ ro.frp.pst=/dev/block/bootdevice/by-name/persistent
 # FUSE
 persist.sys.fuse.passthrough.enable=true
 
+# Gatekeeper / Keymaster
+ro.hardware.gatekeeper=mdfpp
+ro.hardware.keystore=mdfpp
+
 # Graphics
 debug.hwui.skia_atrace_enabled=false
 persist.sys.sf.color_mode=0
