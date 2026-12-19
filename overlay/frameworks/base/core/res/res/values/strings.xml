@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Array containing custom messages shown during face acquisition from vendor.  Vendor is expected to add and translate these strings -->
+    <string-array name="face_acquired_vendor">
+        <!-- Eyes not found -->
+        <item>Hold the phone 25–35 cm away, eyes level with the top of the screen</item>
+        <!-- Open eyes wider -->
+        <item>Open your eyes wider</item>
+        <!-- Change position -->
+        <item>Change your position</item>
+        <!-- Move left -->
+        <item>Move left</item>
+        <!-- Move right -->
+        <item>Move right</item>
+        <!-- Move up -->
+        <item>Move up</item>
+        <!-- Move down -->
+        <item>Move down</item>
+    </string-array>
+</resources>

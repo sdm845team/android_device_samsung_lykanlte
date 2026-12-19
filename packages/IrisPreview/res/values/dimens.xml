@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Width of the preview, of the shorter side of the display -->
+    <fraction name="preview_width">65%</fraction>
+    <!-- Where the preview starts until it is dragged: on the keyguard below the clock, date
+         and status icons, over apps under the status bar, above the biometric prompt -->
+    <fraction name="preview_keyguard_top">38%</fraction>
+    <dimen name="preview_app_top">48dp</dimen>
+    <dimen name="preview_corner_radius">20dp</dimen>
+    <dimen name="hint_margin">8dp</dimen>
+    <dimen name="hint_padding_horizontal">16dp</dimen>
+    <dimen name="hint_padding_vertical">6dp</dimen>
+    <dimen name="hint_corner_radius">16dp</dimen>
+</resources>

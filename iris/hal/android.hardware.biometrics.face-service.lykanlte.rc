@@ -1,0 +1,15 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+service vendor.face-lykanlte /vendor/bin/hw/android.hardware.biometrics.face-service.lykanlte
+    class late_start
+    user system
+    group system camera input
+    task_profiles ProcessCapacityHigh
+    interface aidl android.hardware.biometrics.face.IFace/default
+    interface aidl vendor.lineage.biometrics.iris.IIrisPreview/default
+
+on post-fs-data
+    mkdir /data/vendor/biometrics/iris 0700 system system

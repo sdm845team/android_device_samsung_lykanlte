@@ -22,6 +22,7 @@
 
 # Fingerprint
 /data/vendor/biometrics(/.*)?                 u:object_r:fingerprint_vendor_data_file:s0
+/data/vendor/biometrics/iris(/.*)?            u:object_r:face_vendor_data_file:s0
 /dev/esfp0                                    u:object_r:fingerprint_device:s0
 
 # Graphics nodes
@@ -36,6 +37,7 @@
 /sys/devices/platform/soc/soc:i2c-gpio-keypad/i2c-[0-9]+/[0-9]+-0040/stmpe-keypad/leds/button-backlight1(/.*)?   u:object_r:sysfs_leds:s0
 
 # HALs
+/vendor/bin/hw/android\.hardware\.biometrics\.face-service\.lykanlte   u:object_r:hal_face_default_exec:s0
 /vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.samsung   u:object_r:hal_fingerprint_default_exec:s0
 /vendor/bin/hw/vendor\.lineage\.livedisplay-service\.samsung-qcom   u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
 /vendor/bin/hw/vendor\.lineage\.touch-service\.samsung   u:object_r:hal_lineage_touch_default_exec:s0

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="app_name">Iris preview</string>
+
+    <!-- Guide under the iris camera preview while unlocking -->
+    <string name="hint_no_eyes">Look at the circles, 25–35 cm away</string>
+    <string name="hint_move_closer">Move the phone closer</string>
+    <string name="hint_move_farther">Move the phone farther away</string>
+    <string name="hint_move_phone_up">↑ Move the phone higher</string>
+    <string name="hint_move_phone_down">↓ Move the phone lower</string>
+    <string name="hint_move_phone_left">← Move the phone to your left</string>
+    <string name="hint_move_phone_right">Move the phone to your right →</string>
+    <string name="hint_open_eyes_wider">Open your eyes wider</string>
+    <string name="hint_hold_still">Hold still</string>
+    <string name="hint_change_position">Change your position</string>
+    <string name="hint_too_bright">Move somewhere darker</string>
+</resources>
