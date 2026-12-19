@@ -1,0 +1,26 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "camera.lykanlte",
+    srcs: ["CameraWrapper.cpp"],
+    relative_install_path: "hw",
+    compile_multilib: "32",
+    vendor: true,
+    defaults: ["android.hardware.power-ndk_shared"],
+    header_libs: [
+        "libhardware_headers",
+    ],
+    shared_libs: [
+        "libbinder_ndk",
+        "libcamera_metadata",
+        "libcutils",
+        "liblog",
+    ],
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}
