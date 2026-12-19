@@ -1,0 +1,5 @@
+# Samsung ISehGnss is optional and not shipped
+dontaudit vendor_hal_gnss_qti default_android_hwservice:hwservice_manager find;
+
+# LocApi looks up the battery in /sys/class/power_supply
+allow vendor_hal_gnss_qti vendor_sysfs_battery_supply:dir search;
