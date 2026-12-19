@@ -1,0 +1,3 @@
+# InputReader probes the lights of input devices. The coredomain neverallow
+# keeps it out of sysfs_leds; the lights HAL drives the button backlights.
+dontaudit system_server sysfs_leds:file r_file_perms;

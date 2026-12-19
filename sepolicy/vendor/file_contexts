@@ -28,6 +28,8 @@
 
 # Leds nodes
 /sys/devices/platform/soc/[a-z0-9]+.i2c/i2c-[0-9]/[0-9]-[a-z0-9]+/leds/ir(/.*)?                         u:object_r:sysfs_leds:s0
+/sys/devices/platform/soc/soc:i2c-gpio-touchkey/i2c-[0-9]+/[0-9]+-0020/leds/button-backlight(/.*)?   u:object_r:sysfs_leds:s0
+/sys/devices/platform/soc/soc:i2c-gpio-keypad/i2c-[0-9]+/[0-9]+-0040/stmpe-keypad/leds/button-backlight1(/.*)?   u:object_r:sysfs_leds:s0
 
 # HALs
 /vendor/bin/hw/vendor\.lineage\.livedisplay-service\.samsung-qcom   u:object_r:hal_lineage_livedisplay_sysfs_exec:s0

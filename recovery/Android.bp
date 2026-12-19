@@ -1,0 +1,16 @@
+//
+// Copyright (C) 2026 The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_static {
+    name: "librecovery_ui_lykanlte",
+    recovery: true,
+    srcs: ["recovery_ui.cpp"],
+    cflags: [
+        "-Wall",
+        "-Werror",
+        "-Wextra",
+    ],
+    shared_libs: ["librecovery_ui"],
+}

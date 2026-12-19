@@ -191,7 +191,7 @@ TARGET_USES_VULKAN := true
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/keylayout/gpio-keys.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/gpio-keys.kl \
     $(LOCAL_PATH)/keylayout/qpnp_pon.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/qpnp_pon.kl \
-    $(LOCAL_PATH)/keylayout/sec_keypad_3x4-keypad.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/sec_keypad_3x4-keypad.kl \
+    $(LOCAL_PATH)/keylayout/STMPE_keypad.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/STMPE_keypad.kl \
     $(LOCAL_PATH)/keylayout/sec_touchkey.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/sec_touchkey.kl \
     $(LOCAL_PATH)/keylayout/sdm845-tavil-snd-card_Button_Jack.kl:system/usr/keylayout/sdm845-tavil-snd-card_Button_Jack.kl
 
