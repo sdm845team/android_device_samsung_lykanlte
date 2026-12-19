@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="soundalive_title">SoundAlive</string>
+    <string name="soundalive_top_intro_summary">Samsung SoundAlive equalizer and effects for media playback</string>
+    <string name="soundalive_enable_title">Use SoundAlive</string>
+
+    <!-- Equalizer -->
+    <string name="soundalive_equalizer_title">Equalizer</string>
+    <string name="soundalive_preset_normal">Normal</string>
+    <string name="soundalive_preset_pop">Pop</string>
+    <string name="soundalive_preset_classic">Classic</string>
+    <string name="soundalive_preset_jazz">Jazz</string>
+    <string name="soundalive_preset_rock">Rock</string>
+    <string name="soundalive_preset_custom">Custom</string>
+    <string name="soundalive_custom_eq_title">Custom equalizer</string>
+    <string name="soundalive_band_63">63 Hz</string>
+    <string name="soundalive_band_125">125 Hz</string>
+    <string name="soundalive_band_250">250 Hz</string>
+    <string name="soundalive_band_500">500 Hz</string>
+    <string name="soundalive_band_1k">1 kHz</string>
+    <string name="soundalive_band_2k">2 kHz</string>
+    <string name="soundalive_band_4k">4 kHz</string>
+    <string name="soundalive_band_8k">8 kHz</string>
+    <string name="soundalive_band_16k">16 kHz</string>
+    <string name="soundalive_not_on_speaker">Not applied to the built-in speaker</string>
+
+    <!-- Effects -->
+    <string name="soundalive_effects_title">Effects</string>
+    <string name="soundalive_tube_amp_title">Tube Amp Pro</string>
+    <string name="soundalive_tube_amp_summary">Simulate the soft timbre of a tube amplifier. Not applied to the built-in speaker.</string>
+    <string name="soundalive_concert_hall_title">Concert hall</string>
+    <string name="soundalive_concert_hall_summary">Simulate the reverb of a concert hall</string>
+
+    <!-- SoundBooster -->
+    <string name="soundbooster_title">Built-in speaker</string>
+    <string name="soundbooster_mode_title">SoundBooster mode</string>
+    <string name="soundbooster_mode_off">Off</string>
+    <string name="soundbooster_mode_lite">Lite</string>
+    <string name="soundbooster_mode_music">Music</string>
+    <string name="soundbooster_mode_legacy">Legacy</string>
+</resources>

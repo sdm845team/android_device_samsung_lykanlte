@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- Values match SoundBoosterMode ids -->
+    <string-array name="soundbooster_mode_entries">
+        <item>@string/soundbooster_mode_off</item>
+        <item>@string/soundbooster_mode_lite</item>
+        <item>@string/soundbooster_mode_music</item>
+        <item>@string/soundbooster_mode_legacy</item>
+    </string-array>
+
+    <string-array name="soundbooster_mode_values" translatable="false">
+        <item>off</item>
+        <item>lite</item>
+        <item>music</item>
+        <item>legacy</item>
+    </string-array>
+</resources>
