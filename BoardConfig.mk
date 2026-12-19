@@ -24,6 +24,10 @@ TARGET_2ND_CPU_VARIANT_RUNTIME := kryo385
 # Assert
 TARGET_OTA_ASSERT_DEVICE := lykanlte,lykanltechn
 
+# Bluetooth
+BOARD_CUSTOM_BT_CONFIG := $(DEVICE_PATH)/bluetooth/libbt_vndcfg.txt
+BOARD_HAVE_BLUETOOTH_BCM := true
+
 # Bootloader
 TARGET_BOOTLOADER_BOARD_NAME := sdm845
 TARGET_NO_BOOTLOADER := true
