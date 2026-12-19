@@ -13,9 +13,9 @@ Working:
 - Cameras, including the telephoto one
 - Side fingerprint sensor and iris unlock
 - Audio: speaker, earpiece, both microphones, Bluetooth audio, Dolby
-- Keypad and touch key backlights, sensors, charging
+- Keypad and touch key backlights, sensors, charging, thermal HAL
 
 Known gaps:
 - No DisplayPort: the USB-C SBU lines go to the headset path
 - Hotword, the USB-C analog headset and GPS are untested
-- No thermal HAL
+- No skin temperature throttling: thermal-engine has no config

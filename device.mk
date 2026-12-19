@@ -302,6 +302,7 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/pixel/power-libperfmgr \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/qcom-caf/common/libqti-perfd-client \
+    hardware/qcom-caf/thermal-legacy-um \
     vendor/qcom/opensource/usb/etc
 
 # Telephony
@@ -316,6 +317,12 @@ PRODUCT_PACKAGES += \
 
 PRODUCT_BOOT_JARS += \
     telephony-ext
+
+# Thermal
+$(call soong_config_set,qti_thermal,netlink,false)
+
+PRODUCT_PACKAGES += \
+    android.hardware.thermal-service.qti
 
 # USB
 PRODUCT_PACKAGES += \
