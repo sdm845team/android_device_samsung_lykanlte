@@ -18,6 +18,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.lykanlte.nfc.rc",
+    src: "init.lykanlte.nfc.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+prebuilt_etc {
     name: "init.lykanlte.rc",
     src: "init.lykanlte.rc",
     sub_dir: "init/hw",

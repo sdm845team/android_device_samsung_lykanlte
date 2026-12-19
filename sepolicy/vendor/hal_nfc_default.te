@@ -1,0 +1,2 @@
+# The NXP extension HAL is optional and not shipped
+dontaudit hal_nfc_default default_android_hwservice:hwservice_manager find;
