@@ -1,0 +1,23 @@
+type macloader, domain;
+type macloader_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(macloader)
+
+# wlan0 is brought up once to load the firmware and read the module CID
+allow macloader self:capability { net_admin net_raw };
+allow macloader self:udp_socket create_socket_perms;
+allowxperm macloader self:udp_socket ioctl { SIOCGIFFLAGS SIOCSIFFLAGS };
+r_dir_file(macloader, sysfs_net)
+
+allow macloader sysfs_wifi_cntl:dir search;
+allow macloader sysfs_wifi_cntl:file rw_file_perms;
+allow macloader sysfs_wlan_fwpath:file rw_file_perms;
+
+allow macloader conn_vendor_data_file:dir rw_dir_perms;
+allow macloader conn_vendor_data_file:file create_file_perms;
+
+allow macloader efs_file:dir search;
+
+allow macloader mnt_vendor_file:dir search;
+allow macloader wifi_efs_file:dir rw_dir_perms;
+allow macloader wifi_efs_file:file create_file_perms;

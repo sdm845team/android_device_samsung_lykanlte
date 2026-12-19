@@ -1,0 +1,31 @@
+#
+# Copyright (C) 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+on post-fs-data
+    mkdir /data/vendor/conn 0771 wifi wifi
+    mkdir /data/vendor/log 0771 root system
+    mkdir /data/vendor/log/wifi 0770 wifi system
+
+    # bcmdhd module info, synced with /data/vendor/conn by macloader
+    chown wifi wifi /sys/wifi/ant
+    chown wifi wifi /sys/wifi/bad_ap_list
+    chown wifi wifi /sys/wifi/cid
+    chown wifi wifi /sys/wifi/frameburst
+    chown wifi wifi /sys/wifi/mac_addr
+    chown wifi wifi /sys/wifi/memdump
+    chown wifi wifi /sys/wifi/pm
+    chown wifi wifi /sys/wifi/softap
+    chown wifi wifi /sys/wifi/wifiver
+
+on boot
+    chown wifi wifi /sys/module/dhd/parameters/firmware_path
+    chown wifi wifi /sys/module/dhd/parameters/nvram_path
+
+service macloader /vendor/bin/hw/macloader
+    class main
+    user wifi
+    group wifi inet net_raw net_admin
+    capabilities NET_ADMIN NET_RAW
+    oneshot

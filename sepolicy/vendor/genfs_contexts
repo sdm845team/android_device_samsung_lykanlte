@@ -12,3 +12,8 @@ genfscon sysfs /devices/platform/soc/188101c.qcom,spss/wakeup                   
 # Samsung input
 genfscon sysfs /devices/virtual/sec/sec_keypad      u:object_r:sysfs_sec_key:s0
 genfscon sysfs /devices/virtual/sec/sec_touchkey    u:object_r:sysfs_sec_key:s0
+
+# bcmdhd
+genfscon sysfs /module/dhd/parameters/firmware_path    u:object_r:sysfs_wlan_fwpath:s0
+genfscon sysfs /module/dhd/parameters/nvram_path       u:object_r:sysfs_wlan_fwpath:s0
+genfscon sysfs /wifi                                   u:object_r:sysfs_wifi_cntl:s0

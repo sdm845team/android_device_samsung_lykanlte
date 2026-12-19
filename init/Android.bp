@@ -32,6 +32,13 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.lykanlte.wifi.rc",
+    src: "init.lykanlte.wifi.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+prebuilt_etc {
     name: "init.qcom.power.rc",
     src: "init.qcom.power.rc",
     sub_dir: "init/hw",
