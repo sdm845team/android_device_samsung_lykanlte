@@ -175,6 +175,13 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <instance>com.qualcomm.qti.uceservice</instance>
         </interface>
     </hal>
+    <hal format="aidl">
+        <name>vendor.lineage.livedisplay</name>
+        <version>1</version>
+        <fqname>IDisplayColorCalibration/default</fqname>
+        <fqname>IDisplayModes/default</fqname>
+        <fqname>ISunlightEnhancement/default</fqname>
+    </hal>
     <hal format="hidl">
         <name>vendor.qti.hardware.alarm</name>
         <transport>hwbinder</transport>

@@ -24,3 +24,12 @@ genfscon sysfs /devices/virtual/camera    u:object_r:sysfs_sec_camera:s0
 # Bluetooth
 genfscon proc /bluetooth/sleep                                 u:object_r:proc_bluetooth_writable:s0
 genfscon sysfs /devices/platform/soc/soc:bt_driver/rfkill      u:object_r:sysfs_bluetooth_writable:s0
+
+# mDNIe
+genfscon sysfs /devices/virtual/mdnie/mdnie/accessibility    u:object_r:sysfs_livedisplay_tuneable:s0
+genfscon sysfs /devices/virtual/mdnie/mdnie/bypass           u:object_r:sysfs_livedisplay_tuneable:s0
+genfscon sysfs /devices/virtual/mdnie/mdnie/mode             u:object_r:sysfs_livedisplay_tuneable:s0
+genfscon sysfs /devices/virtual/mdnie/mdnie/negative         u:object_r:sysfs_livedisplay_tuneable:s0
+genfscon sysfs /devices/virtual/mdnie/mdnie/outdoor          u:object_r:sysfs_livedisplay_tuneable:s0
+genfscon sysfs /devices/virtual/mdnie/mdnie/scenario         u:object_r:sysfs_livedisplay_tuneable:s0
+genfscon sysfs /devices/virtual/mdnie/mdnie/sensorRGB        u:object_r:sysfs_livedisplay_tuneable:s0

@@ -1,0 +1,2 @@
+# AdvancedDisplay sets the mDNIe scenario and accessibility mode
+allow system_app sysfs_livedisplay_tuneable:file rw_file_perms;

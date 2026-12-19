@@ -1,0 +1,6 @@
+# libbinder ProcessState opens /dev/vndbinder in vendor processes
+vndbinder_use(hal_lineage_livedisplay_sysfs)
+
+# Default display mode in /data/vendor/display
+allow hal_lineage_livedisplay_sysfs vendor_display_vendor_data_file:dir rw_dir_perms;
+allow hal_lineage_livedisplay_sysfs vendor_display_vendor_data_file:file create_file_perms;

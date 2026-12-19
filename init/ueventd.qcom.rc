@@ -433,3 +433,12 @@ firmware_directories /vendor/firmware_mnt/image/ /vendor/firmware-modem/image/
 /sys/class/graphics/fb0     mode                     0664    system  graphics
 /sys/class/graphics/fb0     msm_cmd_autorefresh_en   0664    system  graphics
 /sys/class/graphics/fb0     dynamic_bitclk           0664    system  graphics
+
+# mDNIe
+/sys/class/mdnie/mdnie      mode                     0664    system  system
+/sys/class/mdnie/mdnie      scenario                 0664    system  system
+/sys/class/mdnie/mdnie      outdoor                  0664    system  system
+/sys/class/mdnie/mdnie      bypass                   0664    system  system
+/sys/class/mdnie/mdnie      accessibility            0664    system  system
+/sys/class/mdnie/mdnie      negative                 0664    system  system
+/sys/class/mdnie/mdnie      sensorRGB                0664    system  system
