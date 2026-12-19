@@ -137,6 +137,8 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     fstab.qcom \
     fstab.qcom.ramdisk \
+    init.lykanlte.bootlog.rc \
+    init.lykanlte.bootlog.sh \
     init.lykanlte.rc \
     init.qcom.early_boot.sh \
     init.qcom.post_boot.sh \
@@ -203,6 +205,19 @@ PRODUCT_COPY_FILES += \
 
 # HWUI
 TARGET_USES_VULKAN := true
+
+# IMS
+# Samsung's own IMS stack (imsservice, libsec-ims) can not run on AOSP
+TARGET_ENABLES_PHHIMS ?= true
+
+ifeq ($(TARGET_ENABLES_PHHIMS),true)
+DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay-ims
+
+PRODUCT_PACKAGES += \
+    Iwlan \
+    PhhIms \
+    QualifiedNetworksService
+endif
 
 # Input
 PRODUCT_COPY_FILES += \

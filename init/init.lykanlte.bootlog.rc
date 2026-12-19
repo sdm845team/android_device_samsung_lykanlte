@@ -1,0 +1,14 @@
+#
+# SPDX-FileCopyrightText: 2026 The LineageOS Project
+# SPDX-License-Identifier: Apache-2.0
+#
+
+# TODO: bring-up only, see init.lykanlte.bootlog.sh
+service vendor.bootlog /vendor/bin/init.lykanlte.bootlog.sh
+    user root
+    group root log
+    disabled
+    oneshot
+
+on post-fs
+    start vendor.bootlog

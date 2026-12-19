@@ -11,6 +11,19 @@ prebuilt_etc {
 }
 
 prebuilt_etc {
+    name: "init.lykanlte.bootlog.rc",
+    src: "init.lykanlte.bootlog.rc",
+    sub_dir: "init",
+    soc_specific: true,
+}
+
+sh_binary {
+    name: "init.lykanlte.bootlog.sh",
+    src: "init.lykanlte.bootlog.sh",
+    soc_specific: true,
+}
+
+prebuilt_etc {
     name: "init.lykanlte.keymaster.rc",
     src: "init.lykanlte.keymaster.rc",
     sub_dir: "init",

@@ -6,6 +6,9 @@
 
 $(call inherit-product, device/samsung/lykanlte/device.mk)
 
+# TODO: bring-up only, ADB on by default without authentication
+WITH_ADB_INSECURE := true
+
 # Inherit some common Lineage stuff.
 $(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 

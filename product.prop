@@ -1,9 +1,6 @@
 # eBPF
 ro.bpf.kver_override=5.10.239
 
-# IMS
-ro.telephony.block_binder_thread_on_incoming_calls=false
-
 # LMKD
 ro.lmk.psi_partial_stall_ms=100
 ro.lmk.psi_complete_stall_ms=700
