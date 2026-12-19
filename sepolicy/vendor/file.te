@@ -1,3 +1,5 @@
+type audio_efs_file, file_type;
+
 type audio_socket, file_type;
 
 type blkio_file, file_type;
