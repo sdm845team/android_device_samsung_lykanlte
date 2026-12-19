@@ -91,6 +91,13 @@
          when the lid is closed. The default is false. -->
     <bool name="config_lidSleepDozes">true</bool>
 
+    <!-- The foldable state in which the side fingerprint sensor location is valid, for devices
+         whose sensor is reachable in only one of them. Either "open" or "closed"; the current
+         state is read from the "foldable_state" global setting, which the device publishes.
+         SystemUI hides the sensor location hint in the other state. Empty, the default, shows
+         the hint in any state. -->
+    <string name="config_sfpsHintRequiredFoldableState" translatable="false">closed</string>
+
     <!-- ComponentName of a dream to show whenever the system would otherwise have
          gone to sleep.  When the PowerManager is asked to go to sleep, it will instead
          try to start this dream if possible.  The dream should typically call startDozing()

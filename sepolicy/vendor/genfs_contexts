@@ -21,6 +21,9 @@ genfscon sysfs /wifi                                   u:object_r:sysfs_wifi_cnt
 # Camera
 genfscon sysfs /devices/virtual/camera    u:object_r:sysfs_sec_camera:s0
 
+# Fingerprint
+genfscon sysfs /devices/platform/soc/soc:fingerprint/fingerprint    u:object_r:sysfs_fingerprint:s0
+
 # Bluetooth
 genfscon proc /bluetooth/sleep                                 u:object_r:proc_bluetooth_writable:s0
 genfscon sysfs /devices/platform/soc/soc:bt_driver/rfkill      u:object_r:sysfs_bluetooth_writable:s0

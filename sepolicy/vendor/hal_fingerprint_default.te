@@ -1,3 +1,11 @@
 allow hal_fingerprint_default fingerprint_device:chr_file rw_file_perms;
+allow hal_fingerprint_default fingerprint_vendor_data_file:dir create_dir_perms;
+
 allow hal_fingerprint_default tee_device:chr_file rw_file_perms;
 allow hal_fingerprint_default uhid_device:chr_file rw_file_perms;
+
+allow hal_fingerprint_default sysfs_fingerprint:dir r_dir_perms;
+allow hal_fingerprint_default sysfs_fingerprint:file r_file_perms;
+
+# The trusted application is loaded from the firmware partition
+r_dir_file(hal_fingerprint_default, firmware_file)

@@ -124,6 +124,12 @@ vendor.display.use_smooth_motion=1
 # DRM
 drm.service.enabled=true
 
+# Fingerprint
+# In the power key: 14 mm long, 26 mm below the top of the screen on the right edge.
+# The display ID entry is for the indicator in SystemUI.
+ro.vendor.fingerprint.sensor_location=1080|537|145;1080|537|145|local:4630946641333598337
+ro.vendor.fingerprint.type=side
+
 # FRP
 ro.frp.pst=/dev/block/bootdevice/by-name/persistent
 

@@ -20,6 +20,10 @@
 /data/vendor/conn(/.*)?                       u:object_r:conn_vendor_data_file:s0
 /data/vendor/thermal(/.*)?                    u:object_r:vendor_thermal_data_file:s0
 
+# Fingerprint
+/data/vendor/biometrics(/.*)?                 u:object_r:fingerprint_vendor_data_file:s0
+/dev/esfp0                                    u:object_r:fingerprint_device:s0
+
 # Graphics nodes
 /sys/devices/platform/soc/[a-z0-9]+.qcom,mdss_mdp/drm/card([0-3])+/card([0-3])+-DSI-1/disp_param        u:object_r:vendor_sysfs_graphics:s0
 /sys/devices/platform/soc/[a-z0-9]+.qcom,mdss_mdp/drm/card([0-3])+/card([0-3])+-DSI-1/hbm_status        u:object_r:vendor_sysfs_graphics:s0
@@ -32,6 +36,7 @@
 /sys/devices/platform/soc/soc:i2c-gpio-keypad/i2c-[0-9]+/[0-9]+-0040/stmpe-keypad/leds/button-backlight1(/.*)?   u:object_r:sysfs_leds:s0
 
 # HALs
+/vendor/bin/hw/android\.hardware\.biometrics\.fingerprint-service\.samsung   u:object_r:hal_fingerprint_default_exec:s0
 /vendor/bin/hw/vendor\.lineage\.livedisplay-service\.samsung-qcom   u:object_r:hal_lineage_livedisplay_sysfs_exec:s0
 /vendor/bin/hw/vendor\.lineage\.touch-service\.samsung   u:object_r:hal_lineage_touch_default_exec:s0
 /vendor/bin/hw/vendor\.samsung\.hardware\.camera\.provider@3\.0-service   u:object_r:hal_camera_default_exec:s0

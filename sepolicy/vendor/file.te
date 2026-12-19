@@ -20,3 +20,6 @@ type wifi_efs_file, file_type;
 
 # Camera
 type sysfs_sec_camera, fs_type, sysfs_type;
+
+# Fingerprint
+type sysfs_fingerprint, fs_type, sysfs_type;
