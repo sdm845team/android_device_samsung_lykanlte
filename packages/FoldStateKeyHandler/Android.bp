@@ -1,0 +1,13 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+java_library {
+    name: "FoldStateKeyHandler",
+    srcs: ["src/**/*.java"],
+    libs: ["services"],
+    sdk_version: "",
+    installable: true,
+    system_ext_specific: true,
+}
