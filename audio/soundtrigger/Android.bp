@@ -1,0 +1,26 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "sound_trigger.primary.lykanlte",
+    vendor: true,
+    relative_install_path: "hw",
+    // The QTI sound trigger HAL is 32-bit only.
+    compile_multilib: "32",
+
+    srcs: ["SoundTriggerHalWrapper.cpp"],
+
+    header_libs: ["libhardware_headers"],
+
+    shared_libs: [
+        "libdl",
+        "liblog",
+    ],
+
+    cflags: [
+        "-Wall",
+        "-Werror",
+    ],
+}

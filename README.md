@@ -17,5 +17,6 @@ Working:
 
 Known gaps:
 - No DisplayPort: the USB-C SBU lines go to the headset path
-- Hotword, the USB-C analog headset and GPS are untested
+- No Google hotword: there is no keyphrase enrollment app
+- The USB-C analog headset and GPS are untested
 - No skin temperature throttling: thermal-engine has no config
