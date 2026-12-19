@@ -24,9 +24,36 @@ genfscon sysfs /devices/virtual/camera    u:object_r:sysfs_sec_camera:s0
 # Fingerprint
 genfscon sysfs /devices/platform/soc/soc:fingerprint/fingerprint    u:object_r:sysfs_fingerprint:s0
 
+# Battery (the I2C bus numbers are fixed by DT aliases)
+genfscon sysfs /devices/platform/soc/a98000.i2c/i2c-12/12-0066/max77705-charger/power_supply      u:object_r:vendor_sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/a98000.i2c/i2c-12/12-0066/max77705-fuelgauge/power_supply    u:object_r:vendor_sysfs_battery_supply:s0
+genfscon sysfs /devices/platform/soc/soc:battery/power_supply                                   u:object_r:vendor_sysfs_battery_supply:s0
+
 # Bluetooth
 genfscon proc /bluetooth/sleep                                 u:object_r:proc_bluetooth_writable:s0
 genfscon sysfs /devices/platform/soc/soc:bt_driver/rfkill      u:object_r:sysfs_bluetooth_writable:s0
+
+# USB host (xhci-hcd.N.auto is renumbered on every host mode start)
+genfscon sysfs /devices/platform/soc/a600000.ssusb/a600000.dwc3/xhci-hcd.    u:object_r:sysfs_usb:s0
+
+# Wakeup sources (prefix match also covers the wakeupN directories)
+genfscon sysfs /devices/platform/soc/1c00000.qcom,pcie/wakeup                    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a88000.i2c/i2c-0/0-002b/wakeup              u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a98000.i2c/i2c-12/12-0066/wakeup            u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a98000.i2c/i2c-12/12-0066/max77705-charger/wakeup                                     u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a98000.i2c/i2c-12/12-0066/max77705-charger/power_supply/max77705-charger/wakeup        u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a98000.i2c/i2c-12/12-0066/max77705-charger/power_supply/otg/wakeup                     u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a98000.i2c/i2c-12/12-0066/max77705-fuelgauge/wakeup                                   u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/a98000.i2c/i2c-12/12-0066/max77705-fuelgauge/power_supply/max77705-fuelgauge/wakeup    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:battery/power_supply/ac/wakeup          u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:battery/power_supply/battery/wakeup     u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:battery/power_supply/pogo/wakeup        u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:battery/power_supply/ps/wakeup          u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:battery/power_supply/usb/wakeup         u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:battery/power_supply/wireless/wakeup    u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:battery/wakeup                          u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:fingerprint/wakeup                      u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:i2c-gpio-keypad/i2c-6/6-0040/wakeup     u:object_r:sysfs_wakeup:s0
 
 # mDNIe
 genfscon sysfs /devices/virtual/mdnie/mdnie/accessibility    u:object_r:sysfs_livedisplay_tuneable:s0
