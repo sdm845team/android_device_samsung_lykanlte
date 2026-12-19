@@ -75,6 +75,7 @@ TARGET_LMKD_STATS_LOG := true
 
 # Media
 TARGET_USES_ION := true
+$(call soong_config_set_bool,libion,legacy_impl,true)
 
 # Partitions
 AB_OTA_UPDATER := false
@@ -138,6 +139,7 @@ ENABLE_VENDOR_RIL_SERVICE := true
 VENDOR_SECURITY_PATCH := 2020-12-01
 
 # SELinux
+include device/lineage/sepolicy/libion/sepolicy.mk
 include device/lineage/sepolicy/libperfmgr/sepolicy.mk
 include device/qcom/sepolicy_vndr/SEPolicy.mk
 
