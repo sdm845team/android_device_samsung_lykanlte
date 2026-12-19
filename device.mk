@@ -228,7 +228,7 @@ PRODUCT_PACKAGES += \
 
 # Sensors
 PRODUCT_PACKAGES += \
-    android.hardware.sensors@1.0-impl:64 \
+    android.hardware.sensors@1.0-impl.samsung:64 \
     android.hardware.sensors@1.0-service
 
 # Soong namespaces

@@ -33,12 +33,11 @@
 start_sensors()
 {
 
-    chmod -h 664 /persist/sensors/sensors_settings
-    chown -h -R system.system /persist/sensors
-    start vendor.sensors.qti
-
-    # Only for SLPI
-    if [ -c /dev/msm_dsps -o -c /dev/sensors ] ; then
+    if [ -c /dev/msm_dsps -o -c /dev/sensors ]; then
+        chmod -h 775 /mnt/vendor/persist/sensors
+        chmod -h 664 /mnt/vendor/persist/sensors/sensors_settings
+        mkdir -p /mnt/vendor/persist/sensors/registry/registry
+        chown -h -R system.system /mnt/vendor/persist/sensors
         start vendor.sensors
     fi
 }
