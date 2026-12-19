@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="keypad_title">Keypad</string>
+    <string name="keypad_summary">Per-app actions for the keypad keys</string>
+
+    <!-- App list -->
+    <string name="keypad_default_profile_title">Default</string>
+    <string name="keypad_default_profile_summary">Applies to every app without its own action</string>
+    <string name="keypad_apps_title">Apps</string>
+    <plurals name="keypad_app_overrides">
+        <item quantity="one">%d key overridden</item>
+        <item quantity="other">%d keys overridden</item>
+    </plurals>
+
+    <!-- Key action -->
+    <string name="keypad_action_type_title">Action</string>
+    <string name="keypad_action_value_title">Value</string>
+    <string name="keypad_action_default_app">Same as default</string>
+    <string name="keypad_action_default_key">Key\'s own function</string>
+    <string name="keypad_action_disabled">Do nothing</string>
+    <string name="keypad_action_key">Send a key</string>
+    <string name="keypad_action_app">Open an app</string>
+    <string name="keypad_action_with_value">%1$s: %2$s</string>
+</resources>
